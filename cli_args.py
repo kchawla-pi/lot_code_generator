@@ -26,13 +26,27 @@ class CliArgs:
         return self._filepath
 
     def _parse(self) -> argparse.Namespace:
-        parser = argparse.ArgumentParser()
+        parser = argparse.ArgumentParser(
+            description=(
+                "Add a 10-digit lot code to every batch in a dough details "
+                "workbook. Batches that already have a lot code keep it."
+            ),
+            epilog=(
+                "The input file is not modified. The result is saved next to it as "
+                "'<name> with lot codes.xlsx', replacing any earlier result. A "
+                "timestamped copy of the input is saved in a 'backups' folder "
+                "beside it."
+            ),
+        )
         parser.add_argument(
             "filepath",
             nargs="?",
             type=self._existing_file,
             default=self.default_filepath,
-            help="path to an existing file (default: '%(default)s' in the cwd)",
+            help=(
+                "dough details Excel file, with one sheet per snack and one row "
+                "per batch (default: '%(default)s' in the current folder)"
+            ),
         )
         return parser.parse_args(self.argv)
 

@@ -95,10 +95,8 @@ def _save_as_excel(snacks_lotcodes_normalized, excel_filepath):
 def make_backup_filepath(src_filepath: Path):
     backup_dirpath = src_filepath.parent / "backups"
     backup_dirpath.mkdir(exist_ok=True, parents=True)
-    src_backup_filepath = src_filepath.with_stem(
-            f"{src_filepath.stem} {datetime.datetime.now().strftime('%Y%m%d%H%M%S')}"
-            )
-    return src_backup_filepath
+    timestamp = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
+    return backup_dirpath / f"{src_filepath.stem} {timestamp}{src_filepath.suffix}"
 
 
 def add_lotcodes(dough_details_filepath: Path, dst_filepath: Path):
